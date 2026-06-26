@@ -9,7 +9,7 @@ THIS_FILE_PATH = abspath(__file__)
 THIS_DIR_PATH = dirname(THIS_FILE_PATH)
 PARENT_PATH = dirname(THIS_DIR_PATH)
 
-class PageRouter(APIRouter):
+class ProductionRouter(APIRouter):
 
     def __init__(
         self
@@ -18,12 +18,12 @@ class PageRouter(APIRouter):
         super().__init__()
         self.templates = Jinja2Templates(directory=join(PARENT_PATH, "templates"))
 
-        self.add_api_route("/", endpoint=self.home, methods=["GET", "POST"])
+        self.add_api_route("/current-production", endpoint=self.home, methods=["GET", "POST"])
 
     async def home(self, request: Request):
 
         return self.templates.TemplateResponse(
             request= request,
-            name="index.html",
+            name="current_production.html",
             context={}
         )

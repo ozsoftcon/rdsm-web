@@ -3,7 +3,8 @@ from os.path import dirname, abspath, join
 from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
 
-from .router import PageRouter
+from .router import IndexPageRouter
+from .router import ProductionRouter
 
 THIS_FILE_PATH = abspath(__file__)
 PARENT_FOLDER = dirname(THIS_FILE_PATH)
@@ -18,5 +19,6 @@ class RDSMApp(FastAPI):
 
         self.mount("/assets/images", StaticFiles(directory=IMAGES_FOLDER), name="images")
 
-        self.include_router(PageRouter())
+        self.include_router(IndexPageRouter())
+        self.include_router(ProductionRouter())
 
