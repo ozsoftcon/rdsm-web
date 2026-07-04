@@ -5,6 +5,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .router import IndexPageRouter
 from .router import ProductionRouter
+from .router import PresentCommitteRouter
 
 THIS_FILE_PATH = abspath(__file__)
 PARENT_FOLDER = dirname(THIS_FILE_PATH)
@@ -21,4 +22,4 @@ class RDSMApp(FastAPI):
 
         self.include_router(IndexPageRouter())
         self.include_router(ProductionRouter())
-
+        self.include_router(PresentCommitteRouter())
