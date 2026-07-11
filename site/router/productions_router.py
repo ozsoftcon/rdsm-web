@@ -1,29 +1,63 @@
-from os.path import dirname, abspath, join
-# app/routers/custom_router.py
 
-from fastapi import APIRouter, Request
-from fastapi.templating import Jinja2Templates
-from pydantic import BaseModel
+from fastapi import Request, Path
+from .router_base import BaseRouter
 
-THIS_FILE_PATH = abspath(__file__)
-THIS_DIR_PATH = dirname(THIS_FILE_PATH)
-PARENT_PATH = dirname(THIS_DIR_PATH)
+from ..prod_data import Production
 
-class ProductionRouter(APIRouter):
+class ProductionRouter(BaseRouter):
 
     def __init__(
         self
     ):
         
         super().__init__()
-        self.templates = Jinja2Templates(directory=join(PARENT_PATH, "templates"))
+        self.productions = Production()
+        self.add_api_route("/upcoming/all", endpoint=self.upcoming_list, methods=["GET"])
+        self.add_api_route("/past/all", endpoint=self.past_list, methods=["GET"])
+        self.add_api_route("/upcoming/prod/{id}", endpoint=self.show_upcoming, methods=["GET"])
+        self.add_api_route("/past/prod/{id}", endpoint=self.show_past, methods=["GET"])
 
-        self.add_api_route("/current-production", endpoint=self.home, methods=["GET", "POST"])
+    async def upcoming_list(self, request: Request):
 
-    async def home(self, request: Request):
-
+        prods = self.productions.get_all_productions(is_upcoming=True)
         return self.templates.TemplateResponse(
             request= request,
-            name="current_production.html",
-            context={}
+            name="upcoming.html",
+            context={
+                "prods": prods
+            }
+        )
+    
+    async def past_list(self, request: Request):
+        
+        prods = self.productions.get_all_productions(is_upcoming=False)
+        return self.templates.TemplateResponse(
+            request= request,
+            name="past.html",
+            context={
+                "prods": prods
+            }
+        )
+    
+    async def show_upcoming(self, request:Request, id: str = Path()):
+
+        prod = self.productions.get_production(id, is_upcoming=True)
+        return self.templates.TemplateResponse(
+            request=request,
+            name="upcoming_prod.html",
+            context={
+                "prod": prod
+            }
+        )
+    
+    
+    async def show_past(self, request: Request, id: str = Path()):
+
+        prod = self.productions.get_production(id, is_upcoming=False)
+        return self.templates.TemplateResponse(
+            request=request,
+            name="past_prod.html",
+            context= {
+                "prod": prod
+            }
         )

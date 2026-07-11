@@ -23,57 +23,5 @@ data = {
             """My Rabby ...
             """
         ]
-    },
-    3: {
-        "position": "General Secretary",
-        "name": "Mr Moum Mazid",
-        "picture_path": "assets/images/avatar.jpg",
-        "short": "Mr Mazid is an accomplished ...",
-        "description": [
-            """Mr Moum Mazid ...
-            """,
-            """Mr Mazid
-            """
-        ]
-    },
-    4: {
-        "position": "Treasurer",
-        "name": "Mr Palash",
-        "picture_path": "assets/images/avatar.jpg",
-        "short": "Mr Palash is an accomplished ...",
-        "description": [
-            """Mr Palash ...
-            """
-        ]        
-    },
-    5: {
-        "position": "Executive Member",
-        "name": "Mrs Hira Chowdhury",
-        "picture_path": "assets/images/avatar.jpg",
-        "short": "Mrs Chowdhury ...",
-        "description": [
-            """Mrs Hira Chowdhury ...
-            """
-        ]        
-    },
-    6: {
-        "position": "Executive Member",
-        "name": "Wahiduzzaman Akon Jewel",
-        "picture_path": "assets/images/avatar.jpg",
-        "short": "Mr Jewel ...",
-        "description": [
-            """Mr Wahiduzzaman Jewel ...
-            """
-        ]        
-    },
-    7: {
-        "position": "Executive Member",
-        "name": "Mr Hasan Zaman",
-        "picture_path": "assets/images/avatar.jpg",
-        "short": "Mr Zaman ...",
-        "description": [
-            """Mr Hasan Zaman...
-            """
-        ]        
-    },
+    }
 }

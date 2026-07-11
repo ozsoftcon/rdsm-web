@@ -1,10 +1,14 @@
 
 from .index_page_router import IndexPageRouter
+from .about_router import AboutPageRouter
 from .productions_router import ProductionRouter
-from .present_committee_router import PresentCommitteRouter
+from .lighthouse_router import LightHouseRouter
+from .contact_router import ContactRouter
 
 __all__ = [
     "IndexPageRouter",
+    "AboutPageRouter",
     "ProductionRouter",
-    "PresentCommitteRouter"
+    "LightHouseRouter",
+    "ContactRouter"
 ]

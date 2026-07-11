@@ -1,0 +1,26 @@
+{% extends "core.html" %}
+
+{% block main_content %}
+
+<div class="text-center">
+<h4>Winners of Lighthouse Award</h4>
+</div>
+<hr></hr>
+<div class="container-fluid">
+    
+    <div class="text-left">
+
+    {% for winner in winners %}
+        <div class="container my-2">
+        <div class="row border-primary">
+            <div class="col-lg-11 col-md-11 col-sm-12">
+                <h5>{{winner.name}}</h5>
+                <a href="/lighthouse_winner/{{winner.id}}" class="btn btn-primary btn-small">See More</a>
+            </div>
+        </div>
+        </div>
+    {% endfor %}
+
+    </div>
+</div>
+{% endblock %}

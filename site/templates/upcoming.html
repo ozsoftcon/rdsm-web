@@ -1,0 +1,26 @@
+{% extends "core.html" %}
+
+{% block main_content %}
+
+<div class="text-center">
+<h4>Upcoming Productions</h4>
+</div>
+<hr></hr>
+<div class="container-fluid">
+    
+    <div class="text-left">
+
+    {% for prod in prods %}
+        <div class="container my-2">
+        <div class="row border-primary">
+            <div class="col-lg-11 col-md-11 col-sm-12">
+                <h5>{{prod.title}}</h5>
+                <a href="/upcoming/prod/{{prod.id}}" class="btn btn-primary btn-small">See More</a>
+            </div>
+        </div>
+        </div>
+    {% endfor %}
+
+    </div>
+</div>
+{% endblock %}

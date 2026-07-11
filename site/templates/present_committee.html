@@ -2,21 +2,30 @@
 
 {% block main_content %}
 
+<div class="text-center">
 <h4>Present Committee Members</h4>
+</div>
+<hr></hr>
+<div class="container-fluid">
+    
+    <div class="text-left">
 
-{% for member in all_members %}
-    <div class="container my-2">
-    <div class="row border-primary bg-secondary">
-        <div class="col-lg-1 col-md-1 col-sm-12">
-            <img class="d-block mx-lg-auto img-fluid rounded" alt="Bootstrap Themes" width="100" loading="lazy" src="{{member.picture_path}}"/>
+    {% for member in all_members %}
+        <div class="container my-2">
+        <div class="row border-primary">
+            <div class="col-lg-1 col-md-1 col-sm-12">
+                <img class="d-block mx-lg-auto img-fluid rounded" alt="Bootstrap Themes" width="100" loading="lazy" src="{{member.picture_path}}"/>
+            </div>
+            <div class="col-lg-11 col-md-11 col-sm-12">
+                <h5>{{member.name}}</h5>
+                <h6>{{member.position}}</h6>
+                <h6>{{member.short}}</h6>
+                <a href="/committee/{{member.position}}" class="btn btn-primary btn-small">See More</a>
+            </div>
         </div>
-        <div class="col-lg-11 col-md-11 col-sm-12">
-            <h5>{{member.name}}</h5>
-            <h6>{{member.position}}</h6>
-            <h6>{{member.short}}</h6>
-            <a href="/committee/{{member.position}}" class="btn btn-primary btn-lg">See More</a>
         </div>
+    {% endfor %}
+
     </div>
-    </div>
-{% endfor %}
+</div>
 {% endblock %}

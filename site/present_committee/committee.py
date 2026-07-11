@@ -1,6 +1,4 @@
 
-from os.path import dirname, abspath, join
-
 from .data import data
 
 DEFAULT_POSITION = "president"
